@@ -16,8 +16,8 @@ import dev.huniee.hayul.patches.shared.Constants.SHARED_USER_ID
 import dev.huniee.hayul.patches.shared.requireSupportedPackage
 
 val preserveOriginalSignaturePatch = patch(
-    name = "원본 서명 유지",
-    description = "Hayul 실행 코드가 앱에 돌려줄 원본 서명 인증서를 APK 안에 저장합니다.",
+    name = "Provide Original app certificate",
+    description = "Automatically saves the app's original signing certificate in the patched APK for Hayul to use.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_KAKAOTALK, COMPATIBILITY_TERMUX)
@@ -26,7 +26,7 @@ val preserveOriginalSignaturePatch = patch(
     execute {
         requireSupportedPackage(packageMetadata.packageName)
         if (classDefByOrNull(FACTORY_TYPE) != null && MARKER_PATH !in listApkEntries()) {
-            throw PatchException("이 APK에는 이미 Hayul 실행 코드가 들어 있습니다. 원본 APK를 선택하세요.")
+            throw PatchException("This APK already contains the Hayul runtime. Select the original APK.")
         }
         val signature = originalSignature()
         resourceFile(SIGNATURE_PATH, copy = false).writeText(signature)
@@ -36,8 +36,6 @@ val preserveOriginalSignaturePatch = patch(
         }
     }
 
-    // 다른 패치 번들의 패치와 함께 고르면 Manager가 필수 선택 잠금을 풀 수 있습니다.
-    // 실행 코드나 UID 공유가 빠진 APK가 나오지 않도록 마지막에 다시 확인합니다.
     finalize { requireCompleteHayulPatch() }
 }
 
@@ -47,16 +45,15 @@ private fun requireCompleteHayulPatch() {
             (xml.root.children("application").singleOrNull()?.attribute("android:appComponentFactory") == FACTORY_NAME)
     }
     val missing = buildList {
-        if (!factoryApplied || classDefByOrNull(FACTORY_TYPE) == null) add("Hayul 실행 코드 적용")
-        if (!uidApplied) add("앱 UID 공유")
+        if (!factoryApplied || classDefByOrNull(FACTORY_TYPE) == null) add("Spoof app signature")
+        if (!uidApplied) add("Add shared user ID")
     }
     if (missing.isNotEmpty()) {
         throw PatchException(
-            "[Hayul 필수 패치 누락]\n" +
-                "이 상태에서는 패치를 완료할 수 없습니다.\n" +
-                "누락된 필수 패치: ${missing.joinToString(", ")}\n" +
-                "다른 소스와 함께 사용하면 필수 선택 잠금이 풀릴 수 있습니다.\n" +
-                "Hayul 패치 3개를 모두 선택한 뒤 다시 패치하세요.",
+            "Hayul could not finish patching.\n" +
+                "Missing required patches: ${missing.joinToString(", ")}\n" +
+                "Using multiple patch sources can make required patches optional.\n" +
+                "Select all three Hayul patches and try again.",
         )
     }
 }
