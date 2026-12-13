@@ -1,3 +1,9 @@
+## [1.0.0-dev.3](https://github.com/huni-ee/hayul-patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-13)
+
+### ✨ New Features
+
+* expand app compatibility, translate patch metadata, and add English README ([58dfcb7](https://github.com/huni-ee/hayul-patches/commit/58dfcb7010d90da747e218180bd975a54167b5bd))
+
 ## [1.0.0-dev.2](https://github.com/huni-ee/hayul-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-11-25)
 
 ### 🐛 Bug Fixes
