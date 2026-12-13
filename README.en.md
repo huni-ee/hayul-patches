@@ -23,7 +23,7 @@ Apply all three patches to both apps. The names below match the labels in Morphe
 
 <!-- PATCHES_START EXPANDED -->
 
-> **[v1.0.0-dev.3](https://github.com/huni-ee/hayul-patches/releases/tag/v1.0.0-dev.3)** · `dev` · [PATCHES.md](PATCHES.md)
+> **[v1.0.0](https://github.com/huni-ee/hayul-patches/releases/tag/v1.0.0)** · `main` · [PATCHES.md](PATCHES.md)
 
 | # | App | Patches | Supported version | Package |
 |---|---|---|---|---|

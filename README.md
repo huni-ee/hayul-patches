@@ -23,7 +23,7 @@ Hayul Patches는 카카오톡(`com.kakao.talk`)과 Termux(`com.termux`)가 같�
 
 <!-- PATCHES_START EXPANDED -->
 
-> **[v1.0.0-dev.3](https://github.com/huni-ee/hayul-patches/releases/tag/v1.0.0-dev.3)** · `dev` · [PATCHES.md](PATCHES.md)
+> **[v1.0.0](https://github.com/huni-ee/hayul-patches/releases/tag/v1.0.0)** · `main` · [PATCHES.md](PATCHES.md)
 
 | # | 앱 | 패치 수 | 지원 버전 | 패키지 |
 |---|---|---|---|---|
